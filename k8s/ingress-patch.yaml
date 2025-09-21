@@ -1,0 +1,73 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: online-boutique-ingress
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+  - http:
+      paths:
+      - backend:
+          service:
+            name: agentic-concierge-service
+            port:
+              number: 8080
+        path: /concierge
+        pathType: Prefix
+      - backend:
+          service:
+            name: agentic-concierge-service
+            port:
+              number: 8080
+        path: /events
+        pathType: Prefix
+      - backend:
+          service:
+            name: agentic-concierge-service
+            port:
+              number: 8080
+        path: /trust
+        pathType: Prefix
+      - backend:
+          service:
+            name: mcp-server-service
+            port:
+              number: 8081
+        path: /mcp
+        pathType: Prefix
+      - backend:
+          service:
+            name: ai-gateway-service
+            port:
+              number: 8080
+        path: /ai/gateway
+        pathType: Prefix
+      - backend:
+          service:
+            name: ai-agent-service
+            port:
+              number: 8080
+        path: /ai/agent
+        pathType: Prefix
+      - backend:
+          service:
+            name: frontend-integration-service
+            port:
+              number: 8080
+        path: /api
+        pathType: Prefix
+      - backend:
+          service:
+            name: boutique-frontend
+            port:
+              number: 80
+        path: /dashboard
+        pathType: Prefix
+      - backend:
+          service:
+            name: frontend
+            port:
+              number: 80
+        path: /
+        pathType: Prefix

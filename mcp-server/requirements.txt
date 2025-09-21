@@ -1,0 +1,4 @@
+flask==2.3.3
+requests==2.31.0
+grpcio==1.66.1
+mcp==1.13.1

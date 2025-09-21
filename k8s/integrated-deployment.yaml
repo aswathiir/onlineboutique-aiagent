@@ -1,0 +1,116 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a2a-coordinator
+  labels:
+    app: a2a-coordinator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: a2a-coordinator
+  template:
+    metadata:
+      labels:
+        app: a2a-coordinator
+    spec:
+      containers:
+      - name: coordinator
+        image: gcr.io/phrasal-bruin-470004-p3/a2a-coordinator:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a2a-coordinator-service
+  labels:
+    app: a2a-coordinator
+spec:
+  selector:
+    app: a2a-coordinator
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-server
+  labels:
+    app: mcp-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mcp-server
+  template:
+    metadata:
+      labels:
+        app: mcp-server
+    spec:
+      containers:
+      - name: mcp-server
+        image: gcr.io/phrasal-bruin-470004-p3/mcp-server:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8081
+---
+apiVersion: v1
+kind: Service  
+metadata:
+  name: mcp-server-service
+  labels:
+    app: mcp-server
+spec:
+  selector:
+    app: mcp-server
+  ports:
+  - port: 8081
+    targetPort: 8081
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-integration
+  labels:
+    app: frontend-integration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-integration
+  template:
+    metadata:
+      labels:
+        app: frontend-integration
+    spec:
+      containers:
+      - name: integration
+        image: gcr.io/phrasal-bruin-470004-p3/frontend-integration:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        env:
+        - name: A2A_COORDINATOR_URL
+          value: "http://a2a-coordinator-service:8080"
+        - name: MCP_SERVER_URL  
+          value: "http://mcp-server-service:8081"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-integration-service
+  labels:
+    app: frontend-integration
+spec:
+  selector:
+    app: frontend-integration
+  ports:
+  - port: 8080
+    targetPort: 8080

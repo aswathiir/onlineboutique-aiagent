@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Juice Agency Typography Integration */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-family-primary: "Neue Haas Grotesk Display Pro", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-family-secondary: "Neue Haas Grotesk Text Pro", "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --font-size-body: 16px;
+  --line-height-body: 1.5;
+
+  --font-size-h1: 64px;
+  --font-size-h2: 48px;
+  --font-size-h3: 32px;
+  --font-size-h4: 24px;
+  --font-size-h5: 20px;
+  --font-size-h6: 18px;
+
+  --color-text-primary: #0A0A0A;
+  --color-text-secondary: #5A5A5A;
+  --color-accent: #00FF66;
+}
+
+/* Base Typography */
+body {
+  font-family: var(--font-family-secondary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+}
+
+/* Headings */
+h1, .text-5xl {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2, .text-3xl {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h2);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h3, .text-xl {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h3);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+h4, .text-lg {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h4);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+h5 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h5);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+h6 {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h6);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Secondary text */
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+/* Accent color */
+.text-accent {
+  color: var(--color-accent);
+}
+
+/* All caps styling */
+.text-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+/* Override Tailwind defaults with agency typography */
+@layer base {
+  h1 {
+    @apply text-5xl font-bold;
+  }
+  
+  h2 {
+    @apply text-3xl font-semibold;
+  }
+  
+  h3 {
+    @apply text-xl font-medium;
+  }
+  
+  p {
+    font-family: var(--font-family-secondary);
+    line-height: var(--line-height-body);
+  }
+}
+
+/* Custom utility classes */
+.font-display {
+  font-family: var(--font-family-primary);
+}
+
+.font-body {
+  font-family: var(--font-family-secondary);
+}
+
+.leading-tight {
+  line-height: 1.1;
+}
+
+.leading-snug {
+  line-height: 1.2;
+}
+
+.tracking-tight {
+  letter-spacing: -0.02em;
+}
+
+.tracking-wide {
+  letter-spacing: 0.05em;
+}

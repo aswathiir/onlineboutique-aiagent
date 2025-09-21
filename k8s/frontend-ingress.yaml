@@ -1,0 +1,67 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: online-boutique-ingress
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    # For GKE: set a static IP or TLS certs here if desired
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /concierge
+        pathType: Prefix
+        backend:
+          service:
+            name: agentic-concierge-service
+            port:
+              number: 8080
+      - path: /events
+        pathType: Prefix
+        backend:
+          service:
+            name: agentic-concierge-service
+            port:
+              number: 8080
+      - path: /trust
+        pathType: Prefix
+        backend:
+          service:
+            name: agentic-concierge-service
+            port:
+              number: 8080
+      - path: /mcp
+        pathType: Prefix
+        backend:
+          service:
+            name: mcp-server-service
+            port:
+              number: 8081
+      - path: /ai/gateway
+        pathType: Prefix
+        backend:
+          service:
+            name: ai-gateway-service
+            port:
+              number: 8080
+      - path: /ai/agent
+        pathType: Prefix
+        backend:
+          service:
+            name: ai-agent-service
+            port:
+              number: 8080
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-integration-service
+            port:
+              number: 8080
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend
+            port:
+              number: 80

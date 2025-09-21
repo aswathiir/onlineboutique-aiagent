@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique-frontend
+  labels:
+    app: boutique-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: boutique-frontend
+  template:
+    metadata:
+      labels:
+        app: boutique-frontend
+    spec:
+      containers:
+      - name: boutique-frontend
+        image: boutique-frontend:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique-frontend
+  labels:
+    app: boutique-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: boutique-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+    name: http
