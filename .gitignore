@@ -145,3 +145,15 @@ logs/
 # Temporary files
 *.tmp
 *.temp
+
+# Secrets and sensitive files
+serviceacckey.json
+*.key
+*.pem
+*-key.json
+service-account*.json
+
+# Large binaries
+kubectl.exe
+*.exe
+*.bin
